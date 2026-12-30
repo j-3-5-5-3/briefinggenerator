@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Iron Logix - Job Briefing</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">Hot Iron Logix</a>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/briefingform}">Job Briefings</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+<main class="container mt-4" th:object="${briefing}">
+    <h1 class="text-center mb-4">Job Briefing <span th:text="*{briefingNumber}"></span></h1>
+
+    <div class="row g-4">
+
+        <!-- Job Details -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Job Details</div>
+                <div class="card-body">
+                    <p><strong>Foreman:</strong> <span th:text="*{foremanName}"></span></p>
+                    <p><strong>Held at:</strong>
+                        <span th:text="*{#temporals.format(heldAt, 'MM/dd/yyyy HH:mm')}"></span></p>
+                    <p><strong>Work location:</strong> <span th:text="*{workLocation}"></span></p>
+                    <p class="mb-0"><strong>Milepost:</strong> <span th:text="*{milepost}"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Track Protection -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Track Protection</div>
+                <div class="card-body">
+                    <p><strong>Fouls track:</strong> <span th:text="*{foulsTrack ? 'Yes' : 'No'}"></span></p>
+                    <p class="mb-0"><strong>Protection:</strong> <span th:text="*{trackProtection}"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work Plan -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">Work Plan</div>
+                <div class="card-body">
+                    <p class="mb-0" style="white-space: pre-line" th:text="*{workDescription}"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Rule -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Safety Rule</div>
+                <div class="card-body">
+                    <h2 class="card-title h5" th:text="*{safetyRule.ruleNumber + ' - ' + safetyRule.title}"></h2>
+                    <p class="mb-0" style="white-space: pre-line" th:text="*{safetyRule.text}"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operating Rule -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Operating Rule</div>
+                <div class="card-body">
+                    <h2 class="card-title h5" th:text="*{operatingRule.ruleNumber + ' - ' + operatingRule.title}"></h2>
+                    <p class="mb-0" style="white-space: pre-line" th:text="*{operatingRule.text}"></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-center my-4">
+        <a class="btn btn-primary btn-lg" th:href="@{/briefing/new}">New Briefing</a>
+    </div>
+</main>
+</body>
+</html>
+

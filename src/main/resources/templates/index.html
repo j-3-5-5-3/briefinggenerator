@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Iron Logix - Home</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+</head>
+<body>
+    
+    <nav>
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">Hot Iron Logix</a>
+            <ul class="nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/briefing/new}">Job Briefings</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+<h1>Hot Iron Logix - Home</h1>
+<p>Welcome to the Hot Iron Logix application! This is the home page.</p>
+</body>
+</html>

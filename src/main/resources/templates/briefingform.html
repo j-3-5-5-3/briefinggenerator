@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Iron Logix - New Job Briefing</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">Hot Iron Logix</a>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/briefingform}">Job Briefings</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+<div class="container">
+    <div class="row justify-content-center"><div class="col-md-6"><h1>Hot Iron Logix - New Job Briefing</h1></div></div>
+</div>
+
+<!--Form Start-->
+
+<div class="container mt-4">
+    <form th:object="${briefing}" th:action="@{/briefing}" method="post">
+        <div class="row g-4">
+<!--First Section-->
+    
+        <div class="col-lg-6">    
+        <div class="card h-100">
+        <div class="card-header">Job Details</div>
+        <div class="card-body">
+
+        <div class="mb-3">
+        <label for="foreman" class="form-label">Foreman: </label>
+        <input type="text" id="foreman" class="form-control form-control-lg" th:field="*{foremanName}" th:required="required"/>
+        </div>
+
+        <div class="mb-3">
+        <label for="workLocName" class="form-label">Work Location: </label>
+        <input type="text" id="workLocName" class="form-control form-control-lg" th:field="*{workLocation}" th:required="required"/>
+        </div>
+
+        <div class="mb-3">
+        <label for="workLocMilePost" class="form-label">Mile Post: </label>
+        <input type="text" id="workLocMilePost" class="form-control form-control-lg" th:field="*{milepost}" th:required="required"/>
+        </div>
+
+        </div>
+        </div>
+        </div>
+
+<!--- Second Section-->
+        <div class="col-lg-6">
+        <div class="card h-100">
+        <div class="card-header">Safety Info</div>
+        <div class="card-body">
+
+        <div class="mb-3">
+        <label for="safetyRule" class="form-label">Safety Rule: </label>
+        <select id="safetyRule" class="form-select form-select-lg" th:field="*{safetyRule}" required>
+        <option value="">Select a rule</option>
+        <option th:each="rule : ${safetyRules}"
+                th:value="${rule.id}"
+                th:text="${rule.ruleNumber + ' - ' + rule.title}"></option>
+        </select>
+        </div>
+
+        <div class="mb-3">
+        <label for="operatingRule" class="form-label">Operating Rule: </label>
+        <select id="operatingRule" class="form-select form-select-lg" th:field="*{operatingRule}" required>
+        <option value="">Select a rule</option>
+        <option th:each="rule : ${operatingRules}"
+                th:value="${rule.id}"
+                th:text="${rule.ruleNumber + ' - ' + rule.title}"></option>
+        </select>
+        </div>
+
+        <div class="mb-3">
+        <label for="trackProtection" class="form-label">Track Protection: </label>
+        <select id="trackProtection" class="form-select form-select-lg" th:field="*{trackProtection}" required>
+        <option value="">Form of Protection</option>
+        <option th:each="tp : ${T(com.hotironlogix.briefinggenerator.domain.TrackProtection).values()}"
+                th:value="${tp}"
+                th:text="${tp}"></option>
+        </select>
+        <div class="text-danger" th:errors="*{trackProtection}"></div>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" id="foulsTrack" class="form-check-input" th:field="*{foulsTrack}"/>
+            <label for="foulsTrack" class="form-check-label">Does work foul any track?</label>
+        </div>
+
+        </div>
+        </div>
+        </div>
+
+<!-- 3rd Section-->
+        <div class="col-12">
+        <div class="card">
+        <div class="card-header">Work Description</div>
+        <div class="card-body">
+        
+        <div class="mb-3">
+        <label for="tasksToComplete" class="visually-hidden">Work Plan/Tasks to Complete:</label>
+        <textarea id="tasksToComplete" th:field="*{workDescription}" class="form-control form-control-lg" rows="8"></textarea>
+        </div>
+
+        </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 my-4">
+                    <input type="submit" class="btn btn-primary btn-lg" value="Submit"/>
+                    <input type="reset" class="btn btn-secondary btn-lg" value="Reset"/>
+        </div>
+    </form>
+</div>
+</body>
+</html>
