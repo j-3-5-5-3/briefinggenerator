@@ -39,9 +39,10 @@
         <div class="card-body">
 
         <div class="mb-3">
-        <label for="foreman" class="form-label">Foreman: </label>
-        <input type="text" id="foreman" class="form-control form-control-lg" th:field="*{foremanName}" th:required="required"/>
+        <label for="foreman" class="form-label">Foreman Badge Number: </label>
+        <input type="text" id="foreman" class="form-control form-control-lg" th:field="*{badgeNumber}" th:required="required"/>
         </div>
+        <div class="text-danger" th:errors="*{badgeNumber}"></div>
 
         <div class="mb-3">
         <label for="workLocName" class="form-label">Work Location: </label>
