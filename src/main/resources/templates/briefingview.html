@@ -33,7 +33,7 @@
             <div class="card h-100">
                 <div class="card-header">Job Details</div>
                 <div class="card-body">
-                    <p><strong>Foreman:</strong> <span th:text="*{foremanName}"></span></p>
+                    <p><strong>Foreman:</strong> <span th:text="${briefing.foreman.firstName + ' ' + briefing.foreman.lastName}"></span></p>
                     <p><strong>Held at:</strong>
                         <span th:text="*{#temporals.format(heldAt, 'MM/dd/yyyy HH:mm')}"></span></p>
                     <p><strong>Work location:</strong> <span th:text="*{workLocation}"></span></p>

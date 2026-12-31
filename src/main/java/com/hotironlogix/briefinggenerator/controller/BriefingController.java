@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.hotironlogix.briefinggenerator.domain.JobBriefing;
 import com.hotironlogix.briefinggenerator.domain.Rulebook;
 import com.hotironlogix.briefinggenerator.dto.BriefingDTO;
+import com.hotironlogix.briefinggenerator.exceptions.MissingForemanException;
 import com.hotironlogix.briefinggenerator.exceptions.MissingProtectionException;
 import com.hotironlogix.briefinggenerator.service.BriefingService;
 import com.hotironlogix.briefinggenerator.service.RuleService;
@@ -55,6 +56,11 @@ public class BriefingController {
         } 
         catch (MissingProtectionException e) {
             result.rejectValue("trackProtection", "protection.required", e.getMessage());
+            addRuleLists(model);
+            return "briefingform";
+        }
+        catch (MissingForemanException e) {
+            result.rejectValue("badgeNumber", "foreman.not.found", e.getMessage());
             addRuleLists(model);
             return "briefingform";
         }

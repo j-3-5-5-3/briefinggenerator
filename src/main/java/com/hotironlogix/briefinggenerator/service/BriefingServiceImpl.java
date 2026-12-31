@@ -17,10 +17,14 @@ public class BriefingServiceImpl implements BriefingService {
 
     private final BriefingRepository briefingRepository;
     private final RuleRepository ruleRepository;
+    private final ForemanService foremanService;
 
-    public BriefingServiceImpl(BriefingRepository briefingRepository, RuleRepository ruleRepository) {
+    public BriefingServiceImpl(BriefingRepository briefingRepository, RuleRepository ruleRepository,
+                                ForemanService foremanService)
+        {
         this.briefingRepository = briefingRepository;
         this.ruleRepository = ruleRepository;
+        this.foremanService = foremanService;
     }
 
     private void checkTrackProtection(BriefingDTO briefingDTO) {
@@ -36,7 +40,7 @@ public class BriefingServiceImpl implements BriefingService {
         checkTrackProtection(briefingDTO);
         
         JobBriefing jobBriefing = new JobBriefing();
-        jobBriefing.setForemanName(briefingDTO.getForemanName());
+        jobBriefing.setForeman(foremanService.findByBadgeNumber(briefingDTO.getBadgeNumber()));
         jobBriefing.setWorkLocation(briefingDTO.getWorkLocation());
         jobBriefing.setMilepost(briefingDTO.getMilepost());
         jobBriefing.setTrackProtection(briefingDTO.getTrackProtection());

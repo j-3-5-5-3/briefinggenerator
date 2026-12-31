@@ -22,8 +22,9 @@ public class JobBriefing {
     
     private String briefingNumber;
 
-    @Column(name = "foreman_name", nullable = false)
-    private String foremanName;
+    @ManyToOne
+    @JoinColumn(name = "foreman_id")
+    private Foreman foreman;
 
     @Column(name = "held_at", nullable = false)
     private Instant heldAt;
@@ -52,7 +53,7 @@ public class JobBriefing {
     @Column(name = "fouls_track")
     private boolean foulsTrack;
 
-// Getters and Setters for all fields of entity JobBriefing.
+    // Getters and Setters for all fields of entity JobBriefing.
     public boolean getFoulsTrack() {
         return foulsTrack;
     }
@@ -80,13 +81,14 @@ public class JobBriefing {
         this.briefingNumber = briefingNumber;
     }
 
-    public String getForemanName() {
-        return foremanName;
+    public Foreman getForeman() {
+        return foreman;
     }
 
-    public void setForemanName(String foremanName) {
-        this.foremanName = foremanName;
+    public void setForeman(Foreman foreman) {
+        this.foreman = foreman;
     }
+
 
     public Instant getHeldAt() {
         return heldAt;
@@ -143,13 +145,15 @@ public class JobBriefing {
         this.operatingRule = operatingRule;
     }
 
+    // equals() and hashCode()
+
     @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((id == null) ? 0 : id.hashCode());
         result = prime * result + ((briefingNumber == null) ? 0 : briefingNumber.hashCode());
-        result = prime * result + ((foremanName == null) ? 0 : foremanName.hashCode());
+        result = prime * result + ((foreman == null) ? 0 : foreman.hashCode());
         result = prime * result + ((heldAt == null) ? 0 : heldAt.hashCode());
         result = prime * result + ((workLocation == null) ? 0 : workLocation.hashCode());
         result = prime * result + ((milepost == null) ? 0 : milepost.hashCode());
@@ -157,6 +161,7 @@ public class JobBriefing {
         result = prime * result + ((workDescription == null) ? 0 : workDescription.hashCode());
         result = prime * result + ((safetyRule == null) ? 0 : safetyRule.hashCode());
         result = prime * result + ((operatingRule == null) ? 0 : operatingRule.hashCode());
+        result = prime * result + (foulsTrack ? 1231 : 1237);
         return result;
     }
 
@@ -179,10 +184,10 @@ public class JobBriefing {
                 return false;
         } else if (!briefingNumber.equals(other.briefingNumber))
             return false;
-        if (foremanName == null) {
-            if (other.foremanName != null)
+        if (foreman == null) {
+            if (other.foreman != null)
                 return false;
-        } else if (!foremanName.equals(other.foremanName))
+        } else if (!foreman.equals(other.foreman))
             return false;
         if (heldAt == null) {
             if (other.heldAt != null)
@@ -216,7 +221,11 @@ public class JobBriefing {
                 return false;
         } else if (!operatingRule.equals(other.operatingRule))
             return false;
+        if (foulsTrack != other.foulsTrack)
+            return false;
         return true;
     }
 
+
+    
 }

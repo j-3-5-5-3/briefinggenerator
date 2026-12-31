@@ -3,17 +3,21 @@ package com.hotironlogix.briefinggenerator.bootstrap;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import com.hotironlogix.briefinggenerator.domain.Foreman;
 import com.hotironlogix.briefinggenerator.domain.Rule;
 import com.hotironlogix.briefinggenerator.domain.Rulebook;
+import com.hotironlogix.briefinggenerator.repository.ForemanRepository;
 import com.hotironlogix.briefinggenerator.repository.RuleRepository;
 
 @Component
 public class Bootstrap implements CommandLineRunner {
 
     private final RuleRepository ruleRepository;
+    private final ForemanRepository foremanRepository;
 
-    public Bootstrap(RuleRepository ruleRepository) {
+    public Bootstrap(RuleRepository ruleRepository, ForemanRepository foremanRepository) {
         this.ruleRepository = ruleRepository;
+        this.foremanRepository = foremanRepository;
     }
 
     @Override
@@ -35,5 +39,18 @@ public class Bootstrap implements CommandLineRunner {
         operatingRule.setText("This is the text for Operating Rule 1.");
         operatingRule.setRulebook(Rulebook.OPERATING);
         ruleRepository.save(operatingRule);
-    }
+
+        Foreman foremanPerson1 = new Foreman();
+        foremanPerson1.setFirstName("John");
+        foremanPerson1.setLastName("Doe");
+        foremanPerson1.setBadgeNumber("T1001");
+        foremanRepository.save(foremanPerson1);
+
+        Foreman foremanPerson2 = new Foreman();
+        foremanPerson2.setFirstName("Karen");
+        foremanPerson2.setLastName("Smith");
+        foremanPerson2.setBadgeNumber("6565");
+        foremanRepository.save(foremanPerson2);
+        
+       }
 }

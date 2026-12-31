@@ -39,9 +39,10 @@
         <div class="card-body">
 
         <div class="mb-3">
-        <label for="foreman" class="form-label">Foreman: </label>
-        <input type="text" id="foreman" class="form-control form-control-lg" th:field="*{foremanName}" th:required="required"/>
+        <label for="foreman" class="form-label">Foreman Badge Number: </label>
+        <input type="text" id="foreman" class="form-control form-control-lg" th:field="*{badgeNumber}" th:required="required"/>
         </div>
+        <div class="text-danger" th:errors="*{badgeNumber}"></div>
 
         <div class="mb-3">
         <label for="workLocName" class="form-label">Work Location: </label>
@@ -65,7 +66,7 @@
 
         <div class="mb-3">
         <label for="safetyRule" class="form-label">Safety Rule: </label>
-        <select id="safetyRule" class="form-select form-select-lg" th:field="*{safetyRule}" required>
+        <select id="safetyRule" class="form-select form-select-lg" th:field="*{safetyRule}" th:required="required">
         <option value="">Select a rule</option>
         <option th:each="rule : ${safetyRules}"
                 th:value="${rule.id}"
@@ -75,7 +76,7 @@
 
         <div class="mb-3">
         <label for="operatingRule" class="form-label">Operating Rule: </label>
-        <select id="operatingRule" class="form-select form-select-lg" th:field="*{operatingRule}" required>
+        <select id="operatingRule" class="form-select form-select-lg" th:field="*{operatingRule}" th:required="required">
         <option value="">Select a rule</option>
         <option th:each="rule : ${operatingRules}"
                 th:value="${rule.id}"
@@ -85,7 +86,7 @@
 
         <div class="mb-3">
         <label for="trackProtection" class="form-label">Track Protection: </label>
-        <select id="trackProtection" class="form-select form-select-lg" th:field="*{trackProtection}" required>
+        <select id="trackProtection" class="form-select form-select-lg" th:field="*{trackProtection}" th:required="required">
         <option value="">Form of Protection</option>
         <option th:each="tp : ${T(com.hotironlogix.briefinggenerator.domain.TrackProtection).values()}"
                 th:value="${tp}"

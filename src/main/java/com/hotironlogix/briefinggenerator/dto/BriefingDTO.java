@@ -4,7 +4,7 @@ import com.hotironlogix.briefinggenerator.domain.TrackProtection;
 
 public class BriefingDTO {
 
-    private String foremanName;
+    private String badgeNumber;
 
     private String workLocation;
 
@@ -28,12 +28,12 @@ public class BriefingDTO {
         this.foulsTrack = foulsTrack;
     }
 
-    public String getForemanName() {
-        return foremanName;
+    public String getBadgeNumber() {
+        return badgeNumber;
     }
 
-    public void setForemanName(String foremanName) {
-        this.foremanName = foremanName;
+    public void setBadgeNumber(String badgeNumber) {
+        this.badgeNumber = badgeNumber;
     }
 
     public String getWorkLocation() {
